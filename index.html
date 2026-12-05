@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>estelle lee</title>
+  <meta name="description" content="estelle lee: cognitive psychology, human behavior, and intentional design." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="intro-screen" id="introScreen" data-text="estelle lee">
+    <span class="intro-name">
+      <span id="typed"></span><span class="cursor" aria-hidden="true"></span>
+    </span>
+  </div>
+
+  <h1 class="sr-only">estelle lee</h1>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">estelle lee</a>
+    <nav class="nav" aria-label="Sections">
+      <ul>
+        <li><a class="is-active" href="index.html">about</a></li>
+        <li><a href="notes.html">notes</a></li>
+        <li><a href="research.html">research</a></li>
+        <li><a href="projects.html">projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <h2 class="section-heading" id="about-heading">about</h2>
+
+      <div class="prose">
+        <p>
+          hi, i&rsquo;m estelle. i study cognitive psychology, and i spend an
+          unreasonable amount of time wondering why we think the way we do.
+        </p>
+        <p>
+          most of my work sits where that curiosity meets design. i like turning research
+          into things people can actually use: a classroom explanation of memory that
+          lands, a website that respects attention, an essay that names a bias you have
+          felt but never had a word for.
+        </p>
+        <p>
+          you can find me on
+          <a href="https://www.linkedin.com/in/estelle-lee-b38ba8378/" target="_blank" rel="noopener">linkedin</a>,
+          on
+          <a href="https://instagram.com/thinkwithlee" target="_blank" rel="noopener">insta</a>,
+          or you can just
+          <a href="mailto:estelle1128.lee@gmail.com">email me</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="now" aria-labelledby="now-heading">
+      <h2 class="section-heading" id="now-heading">right now</h2>
+
+      <ol class="now">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <span class="now-text">
+            <a href="https://www.amazon.com/One-Told-Everything-Friendships-Relationships-ebook/dp/B0H8T7K9D6" target="_blank" rel="noopener">no one told me</a>
+            is published. a book translating cognitive psychology for students. a copy
+            lives in the ssis library. net proceeds go to youth education through
+            <a href="https://saigonchildren.com/" target="_blank" rel="noopener">saigonchildren</a>.
+          </span>
+        </li>
+
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <span class="now-text">
+            a <a href="research.html">cognitive ux/ui redesign</a>, still in progress.
+            cognitive load theory and hick&rsquo;s law, applied to a real company website.
+            out summer 2027.
+          </span>
+        </li>
+
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <span class="now-text">
+            short essays and videos on biases and study habits. collected at
+            <a href="https://instagram.com/thinkwithlee" target="_blank" rel="noopener">think with lee</a>,
+            and longer ones in
+            <a href="notes.html">notes</a>.
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="drawer" aria-labelledby="drawer-heading">
+      <h2 class="section-heading" id="drawer-heading">the drawer</h2>
+
+      <div class="prose">
+        <p>
+          a drawer of postcards from people passing through. i leave a question, you
+          answer it, and your postcard goes on the pile with everyone else&rsquo;s. you
+          can rewrite it or take it back whenever you like. leave your name, or leave
+          nothing.
+        </p>
+      </div>
+
+      <form class="ask" id="guestForm" novalidate>
+        <p class="ask-label" aria-hidden="true">a question for you</p>
+        <p class="ask-prompt" id="askPrompt">
+          what is a small decision you made today without noticing that you made it?
+        </p>
+
+        <button type="button" class="ask-swap" id="askSwap">another question &rarr;</button>
+
+        <label class="field-label" for="answer">your answer</label>
+        <textarea
+          class="field"
+          id="answer"
+          name="answer"
+          rows="3"
+          maxlength="260"
+          placeholder="small is fine. one or two sentences."
+          required
+        ></textarea>
+
+        <fieldset class="choice">
+          <legend class="field-label">how should it be signed</legend>
+          <label>
+            <input type="radio" name="who" value="anon" checked />
+            anonymous
+          </label>
+          <label>
+            <input type="radio" name="who" value="named" />
+            with my name
+          </label>
+        </fieldset>
+
+        <input
+          class="field"
+          id="guestName"
+          name="guestName"
+          type="text"
+          maxlength="40"
+          placeholder="your name"
+          disabled
+        />
+
+        <label class="field-label" for="song">a song on repeat (optional)</label>
+        <input
+          class="field"
+          id="song"
+          name="song"
+          type="text"
+          maxlength="60"
+          placeholder="title and artist"
+        />
+
+        <div class="ask-actions">
+          <button type="submit" class="filing">file this card</button>
+          <p class="filed-msg" id="filedMsg" role="status"></p>
+        </div>
+      </form>
+
+      <div class="drawer-label" aria-hidden="true">postcards</div>
+
+      <div class="wall-head">
+        <span id="wallCount">0 cards filed</span>
+        <span>ho chi minh city</span>
+      </div>
+
+      <div class="cards" id="cards"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>&copy; <span id="year">2026</span> estelle lee</span>
+    <span class="footer-dot" aria-hidden="true">&middot;</span>
+    <span>ho chi minh city, vietnam</span>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="guest.js"></script>
+</body>
+</html>

@@ -1,0 +1,1031 @@
+/* ---------------------------------------------------------------
+   estelle lee — white paper, near-black ink, one grotesk family
+   --------------------------------------------------------------- */
+
+:root {
+  --paper: #ffffff;
+  --ink: #1c1c1c;
+  --ink-soft: #6f6f6f;
+  --rule: rgba(28, 28, 28, 0.14);
+  --card: #fdfcf7;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html:has(.note-dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------------------------------------------------------------
+   Opening screen — typed name, centered
+   --------------------------------------------------------------- */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: var(--paper);
+  transition: opacity 560ms ease;
+}
+
+.intro-screen.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-screen[hidden] {
+  display: none;
+}
+
+.intro-name {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: -0.003em;
+  color: var(--ink);
+  min-height: 1.2em;
+}
+
+.cursor {
+  display: inline-block;
+  width: 1px;
+  height: 1.05em;
+  margin-left: 2px;
+  background-color: var(--ink);
+  transform: translateY(0.08em);
+  animation: blink 1.05s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Top bar
+   --------------------------------------------------------------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 22px clamp(24px, 5vw, 40px);
+  background-color: var(--paper);
+}
+
+.brand {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: clamp(18px, 3vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.nav a:hover,
+.nav a:focus-visible,
+.nav a.is-active {
+  color: var(--ink);
+}
+
+.nav a::before {
+  content: "\2022";
+  position: absolute;
+  left: -1.05em;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.nav a.is-active::before {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------
+   Sections
+   --------------------------------------------------------------- */
+
+.section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(52px, 9vh, 88px) clamp(24px, 5vw, 40px) 0;
+  scroll-margin-top: 76px;
+}
+
+#about {
+  padding-top: clamp(20px, 4vh, 40px);
+}
+
+.section-heading {
+  margin: 0 0 22px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+
+.prose {
+  max-width: 68ch;
+}
+
+.prose p {
+  margin: 0 0 1.15em;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.section-heading.spaced {
+  margin-top: clamp(48px, 8vh, 76px);
+}
+
+.list--top {
+  margin-top: 4px;
+}
+
+/* ---------------------------------------------------------------
+   Links
+   --------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(28, 28, 28, 0.34);
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------
+   Lists
+   --------------------------------------------------------------- */
+
+.list {
+  max-width: 72ch;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#research .list {
+  margin-top: 24px;
+}
+
+.list > li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.list > li:last-child {
+  margin-bottom: 0;
+}
+
+.num {
+  flex: none;
+  width: 1.55em;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.now {
+  max-width: 72ch;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.now > li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 17px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.now > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.now-text {
+  flex: 1 1 auto;
+}
+
+/* ---------------------------------------------------------------
+   Notes log
+   --------------------------------------------------------------- */
+
+.log {
+  max-width: 780px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log > li {
+  border-top: 1px solid var(--rule);
+}
+
+.log > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 1.2rem;
+  gap: 22px;
+  align-items: baseline;
+  width: 100%;
+  padding: 20px 2px;
+  margin: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: padding 280ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.entry:hover,
+.entry:focus-visible {
+  padding-left: 12px;
+}
+
+.entry:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.entry-date {
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-title {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.entry-teaser {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.entry-plus {
+  font-size: 1rem;
+  color: var(--ink-soft);
+  transition: transform 300ms ease, color 200ms ease;
+}
+
+.entry:hover .entry-plus,
+.entry:focus-visible .entry-plus {
+  transform: rotate(90deg);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------
+   The drawer — visitors leave a card
+   --------------------------------------------------------------- */
+
+.ask {
+  max-width: 620px;
+  margin: 34px 0 0;
+  padding: 30px 28px 26px;
+  background-color: var(--card);
+  border: 1px solid var(--rule);
+}
+
+.ask-label {
+  margin: 0 0 10px;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.ask-prompt {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+
+.ask-swap {
+  display: inline-block;
+  padding: 0;
+  margin: 0 0 22px;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(28, 28, 28, 0.25);
+  text-underline-offset: 3px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+
+.ask-swap:hover,
+.ask-swap:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.field-label {
+  display: block;
+  padding: 0;
+  margin: 20px 0 6px;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  transition: border-color 200ms ease, opacity 200ms ease;
+}
+
+.field::placeholder {
+  color: #a8a39a;
+}
+
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.field:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+textarea.field {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.choice {
+  padding: 0;
+  margin: 22px 0 0;
+  border: 0;
+}
+
+.choice legend {
+  margin-top: 0;
+}
+
+.choice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 20px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.choice input {
+  accent-color: var(--ink);
+  width: 14px;
+  height: 14px;
+}
+
+.ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.filing {
+  padding: 0 0 2px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.filing:hover,
+.filing:focus-visible {
+  opacity: 0.6;
+}
+
+.filing:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.filed-msg {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.filed-msg.is-error {
+  color: #8a3a2a;
+}
+
+/* catalogue drawer label */
+.drawer-label {
+  display: inline-block;
+  margin: 60px 0 0;
+  padding: 6px 18px;
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+
+.wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 16px;
+  margin: 26px 0 0;
+  max-width: 980px;
+}
+
+.card-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 236px;
+  padding: 20px 20px 18px;
+  background-color: var(--card);
+  border: 1px solid rgba(28, 28, 28, 0.13);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 360ms cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 360ms ease;
+}
+
+/* the printed frame of a postcard */
+.card-paper::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(28, 28, 28, 0.06);
+  pointer-events: none;
+}
+
+.cards > .card-paper:nth-child(3n + 1) {
+  --tilt: -0.5deg;
+}
+
+.cards > .card-paper:nth-child(3n + 2) {
+  --tilt: 0.4deg;
+}
+
+.card-paper:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 10px 22px rgba(28, 28, 28, 0.06);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-prompt {
+  margin: 12px 0 10px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.card-answer {
+  flex: 1 1 auto;
+  margin: 0 0 16px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(28, 28, 28, 0.18);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.card-song {
+  font-style: italic;
+}
+
+.card-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.card-link {
+  padding: 0;
+  font: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(28, 28, 28, 0.25);
+  text-underline-offset: 3px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+
+.card-link:hover,
+.card-link:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* ---------------------------------------------------------------
+   The opened note
+   --------------------------------------------------------------- */
+
+.note-dialog {
+  width: min(860px, calc(100vw - 40px));
+  max-width: 860px;
+  max-height: calc(100vh - 40px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.note-dialog::backdrop {
+  background-color: rgba(28, 28, 28, 0.32);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.note-dialog[open] {
+  animation: dialogIn 360ms ease both;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.note-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 34px;
+  max-height: calc(100vh - 40px);
+  min-height: 330px;
+  padding: 40px 38px 34px;
+  background-color: var(--card);
+  border: 1px solid rgba(28, 28, 28, 0.12);
+  box-shadow: 0 30px 70px rgba(28, 28, 28, 0.18);
+  overflow: auto;
+  animation: cardIn 460ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-0.6deg) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.note-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+}
+
+.note-kicker {
+  margin: 0 0 18px;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.note-thought {
+  margin: 0 0 20px;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.note-body {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: #3d3a36;
+}
+
+.note-sign {
+  margin: auto 0 0;
+  padding-top: 28px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.note-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-left: 26px;
+  border-left: 1px dashed rgba(28, 28, 28, 0.2);
+}
+
+.note-date {
+  margin: 0 0 20px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-meta {
+  width: 100%;
+  margin: 6px 0 0;
+}
+
+.note-meta > div {
+  padding: 7px 0;
+  border-top: 1px solid rgba(28, 28, 28, 0.12);
+}
+
+.note-meta dt {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.note-meta dd {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.note-close-form {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  margin: 0;
+}
+
+.note-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.note-close:hover,
+.note-close:focus-visible {
+  color: var(--ink);
+  background-color: rgba(28, 28, 28, 0.06);
+}
+
+.note-close:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.item {
+  display: block;
+}
+
+.item-title {
+  text-decoration-thickness: 1px;
+}
+
+.tag {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------
+   Footer
+   --------------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+  max-width: 1160px;
+  margin: clamp(80px, 14vh, 132px) auto 0;
+  padding: 22px clamp(24px, 5vw, 40px) 40px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+.footer-dot {
+  opacity: 0.6;
+}
+
+/* ---------------------------------------------------------------
+   Case-study page
+   --------------------------------------------------------------- */
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(36px, 7vh, 72px) clamp(24px, 5vw, 40px) 0;
+}
+
+.back {
+  display: inline-block;
+  margin: 0 0 clamp(24px, 4vh, 36px);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.page-title {
+  margin: 0 0 28px;
+  font-size: clamp(1.6rem, 4.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.page-note {
+  max-width: 62ch;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------
+   Utility
+   --------------------------------------------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .note-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .note-main {
+    min-height: 0;
+  }
+
+  .note-aside {
+    align-items: stretch;
+    gap: 10px;
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: 0;
+    border-top: 1px dashed rgba(28, 28, 28, 0.2);
+  }
+
+  .note-date {
+    margin: 0;
+  }
+
+  .note-meta {
+    margin: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr) 1.2rem;
+    gap: 6px 14px;
+  }
+
+  .entry-date {
+    grid-column: 1 / -1;
+  }
+
+  .entry-plus {
+    align-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .topbar {
+    gap: 14px;
+    padding-top: 18px;
+    padding-bottom: 16px;
+  }
+
+  .nav ul {
+    gap: 14px;
+  }
+
+  .brand,
+  .nav a {
+    font-size: 0.88rem;
+  }
+
+  .section-heading {
+    font-size: 1rem;
+  }
+
+  .ask {
+    padding: 24px 20px 22px;
+  }
+
+  .note-card {
+    padding: 30px 22px 26px;
+  }
+
+  .note-thought {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cursor {
+    animation: none;
+  }
+
+  a,
+  .nav a,
+  .intro-screen,
+  .entry,
+  .entry-plus,
+  .card-paper,
+  .note-close {
+    transition: none;
+  }
+
+  .note-dialog[open],
+  .note-card {
+    animation: none;
+  }
+}
