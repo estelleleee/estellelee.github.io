@@ -1,7 +1,6 @@
 # estelle lee
 
 a small site about attention, memory and the small choices design asks people to make.
-plain html, css and javascript. no build step, no dependencies.
 
 ## the pages
 
