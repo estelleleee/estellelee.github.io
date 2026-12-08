@@ -234,10 +234,6 @@ a:focus-visible {
   list-style: none;
 }
 
-#research .list {
-  margin-top: 24px;
-}
-
 .list > li {
   display: flex;
   align-items: baseline;
@@ -833,6 +829,12 @@ textarea.field {
 
 .item-title {
   text-decoration-thickness: 1px;
+}
+
+.item-more {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.9rem;
 }
 
 .tag {

@@ -6,7 +6,7 @@ a small site about attention, memory and the small choices design asks people to
 
 - `index.html` about, what i am doing now, and the drawer, where visitors leave a postcard
 - `notes.html` short entries, each one opens as a postcard
-- `research.html` and `projects.html` what they sound like
+- `projects.html` the book, the cognitive ux/ui redesign, and think with lee
 - `case-study.html` a placeholder for one project written up properly
 
 ## the rest
